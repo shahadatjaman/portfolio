@@ -1,42 +1,58 @@
 export const experiences = [
   {
-    id: "codezye",
-    company: "Codezye",
-    role: "Full Stack Developer",
-    period: "2024 - Present",
-    location: "Remote",
-    type: "Full-time",
-    logo: {
-      label: "</>",
-      className: "bg-slate-900 text-white dark:bg-slate-700",
-    },
-    responsibilities: [
-      "Building and maintaining full-stack web applications with modern JavaScript frameworks",
-      "Designing responsive, accessible user interfaces with clean component architecture",
-      "Developing REST APIs and integrating third-party services for production features",
-      "Collaborating with designers and stakeholders to ship high-impact product updates",
-    ],
-    technologies: ["React.js", "Next.js", "Node.js", "Express.js", "MongoDB", "Tailwind CSS", "TypeScript"],
-  },
-  {
     id: "bseba",
     company: "Bseba",
-    role: "Frontend Developer",
-    period: "2023 - 2024",
-    location: "Remote",
+    role: "Full Stack Developer",
+    period: "02/2026 – 09/2026",
+    location: "Chuadanga",
     type: "Full-time",
     logo: {
       label: "B",
       className: "bg-blue-600 text-white",
     },
     responsibilities: [
-      "Developed polished product interfaces with a strong focus on performance and UX",
-      "Implemented reusable UI systems and improved consistency across key product flows",
-      "Worked closely with backend teams to integrate APIs and handle complex UI states",
-      "Optimized pages for speed, responsiveness, and cross-browser reliability",
+      "Developed full-stack applications for e-commerce, POS, and business management platforms, including DokanPat (dokanpat.com.bd).",
+      "Built POS features for sales, inventory, and product management, and contributed to Rafid Seed Post.",
+      "Integrated frontend and backend with RESTful APIs, database operations, authentication, and business logic.",
     ],
-    technologies: ["React.js", "JavaScript", "CSS", "REST API", "Git", "Figma"],
-  }
+    technologies: [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "Express.js",
+      "MongoDB",
+      "REST API",
+      "JavaScript",
+      "TypeScript",
+    ],
+  },
+  {
+    id: "codezye",
+    company: "Codezye",
+    role: "Full Stack Developer",
+    period: "07/2025 – 01/2026",
+    location: "Mirpur Kazipara, Dhaka",
+    type: "Full-time",
+    logo: {
+      label: "</>",
+      className: "bg-slate-900 text-white dark:bg-slate-700",
+    },
+    responsibilities: [
+      "Built full-stack web apps with the MERN stack, covering frontend, backend, and database layers.",
+      "Developed features for a Learning Management System (LMS) and e-commerce product, shopping, and order workflows.",
+      "Designed database operations and data models using MongoDB.",
+      "Built RESTful APIs and implemented authentication and authorization for secure user access.",
+    ],
+    technologies: [
+      "MongoDB",
+      "Express.js",
+      "React.js",
+      "Node.js",
+      "JavaScript",
+      "REST API",
+      "Authentication",
+    ],
+  },
 ] as const;
 
 export const navItems = [

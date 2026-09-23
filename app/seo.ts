@@ -155,7 +155,7 @@ export const pageSeo = {
   experience: {
     title: "Experience",
     description:
-      "Professional experience of Shahadat Jaman as a Full Stack Developer — roles, responsibilities, and technologies at Codezye, Bseba, and more.",
+      "Professional experience of Shahadat Jaman as a Full Stack Developer at Bseba and Codezye — e-commerce, POS, LMS, and MERN stack projects including DokanPat.",
     path: "/experience",
     keywords: ["Work Experience", "Career", "Codezye", "Bseba"],
   },
