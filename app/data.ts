@@ -11,7 +11,7 @@ export const experiences = [
       className: "bg-blue-600 text-white",
     },
     responsibilities: [
-      "Developed full-stack applications for e-commerce, POS, and business management platforms, including DokanPat (dokanpat.com.bd).",
+      "Developed and maintained full-stack web applications across e-commerce, Point of Sale (POS), and business management platforms.",
       "Built POS features for sales, inventory, and product management, and contributed to Rafid Seed Post.",
       "Integrated frontend and backend with RESTful APIs, database operations, authentication, and business logic.",
     ],
