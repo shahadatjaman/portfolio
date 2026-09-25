@@ -233,7 +233,7 @@ export function ProfileSidebar() {
 
           <div className="grid grid-cols-2 gap-2">
             <a
-              href="https://drive.google.com/file/d/1hTGnNrvCsikpSErCyGFlAEnwdntPyIih/view?usp=sharing"
+              href="https://drive.google.com/file/d/1b6wF78lDC6LRA5yA_WUsDJ1NNeWq0ukL/view?usp=sharing"
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center justify-center gap-1.5 rounded-xl bg-primary px-2.5 py-2.5 text-[11px] font-semibold text-white shadow-[0_6px_14px_rgba(37,99,235,0.28)] transition hover:bg-blue-700 sm:text-[12px]"
