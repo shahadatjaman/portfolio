@@ -275,7 +275,7 @@ export const socials = [
   },
   {
     label: "LinkedIn",
-    href: "https://www.linkedin.com/in/shax26",
+    href: "https://www.linkedin.com/in/shahadat-jaman-04760043a/",
     accent:
       "bg-blue-50 text-[#0A66C2] hover:bg-[#0A66C2] hover:text-white dark:bg-blue-500/15 dark:text-blue-300 dark:hover:bg-[#0A66C2] dark:hover:text-white",
   },
