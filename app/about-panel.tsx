@@ -8,8 +8,8 @@ const signatureFont = Caveat({
 
 const stats = [
   {
-    value: "1+",
-    label: "Year Experience",
+    value: "2.5",
+    label: "Years Experience",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5">
         <rect x="3.5" y="8" width="17" height="11" rx="2" />
@@ -18,33 +18,33 @@ const stats = [
     ),
   },
   {
-    value: "10+",
-    label: "Projects Completed",
+    value: "3",
+    label: "Professional Roles",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5">
-        <path d="M4 7.5h16v11a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5v-11Z" strokeLinejoin="round" />
-        <path d="M8 7.5V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1.5" strokeLinecap="round" />
+        <circle cx="7" cy="6" r="2" />
+        <circle cx="7" cy="18" r="2" />
+        <path d="M7 8v8M12 6h8M12 12h6M12 18h8" strokeLinecap="round" />
       </svg>
     ),
   },
   {
-    value: "100%",
-    label: "Team Collaboration",
+    value: "SaaS",
+    label: "Founder of Barakain",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5">
-        <circle cx="9" cy="8" r="2.5" />
-        <circle cx="16" cy="9" r="2.2" />
-        <path d="M4.5 18.5c.9-2.6 2.7-4 4.5-4s3.6 1.4 4.5 4" strokeLinecap="round" />
-        <path d="M13.2 18.5c.5-1.8 1.6-2.8 2.8-2.8 1.1 0 2 .7 2.6 2" strokeLinecap="round" />
+        <path d="m12 4 8.5 4.5L12 13 3.5 8.5 12 4Z" strokeLinejoin="round" />
+        <path d="m3.5 12.5 8.5 4.5 8.5-4.5M3.5 16l8.5 4.5 8.5-4.5" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     ),
   },
   {
-    value: "100%",
-    label: "Passion for Learning",
+    value: "AI",
+    label: "LLM Integration",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-5">
-        <path d="M12 4.5 14.2 9l4.8.5-3.6 3.3.9 4.7L12 15.4 7.7 17.5l.9-4.7L5 9.5 9.8 9 12 4.5Z" strokeLinejoin="round" />
+        <path d="M10.5 4c.7 4.3 2.2 5.8 6.5 6.5-4.3.7-5.8 2.2-6.5 6.5-.7-4.3-2.2-5.8-6.5-6.5 4.3-.7 5.8-2.2 6.5-6.5Z" strokeLinejoin="round" />
+        <path d="M18 14.5v5M15.5 17h5" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -63,7 +63,7 @@ const personalDetails = [
   },
   {
     label: "Location",
-    value: "Bogura District, Rajshahi Division, Bangladesh",
+    value: "Bogura, Bangladesh",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4">
         <path d="M12 21s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z" strokeLinejoin="round" />
@@ -83,13 +83,23 @@ const personalDetails = [
   },
   {
     label: "Phone",
-    value: "+8801811808391",
+    value: "+880 1811-808391",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4">
         <path
           d="M8.2 4.5h2.4l1.1 3.2-1.5 1.1a11.5 11.5 0 0 0 5 5l1.1-1.5 3.2 1.1v2.4c0 .7-.5 1.3-1.2 1.4A14.8 14.8 0 0 1 4.5 7.7c.1-.7.7-1.2 1.4-1.2Z"
           strokeLinejoin="round"
         />
+      </svg>
+    ),
+  },
+  {
+    label: "Education",
+    value: "SSC (2019), Mohichoron M.L High School",
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="size-4">
+        <path d="M3 10.5 12 5l9 5.5-9 5.5-9-5.5Z" strokeLinejoin="round" />
+        <path d="M6.5 12.5v4c0 .5 2.4 2.1 5.5 2.1s5.5-1.6 5.5-2.1v-4" strokeLinecap="round" />
       </svg>
     ),
   },
@@ -123,24 +133,26 @@ export function AboutPanel() {
           </h2>
 
           <p className="mt-4 text-[15px] font-medium leading-7 text-primary/90 dark:text-blue-300">
-            I completed my SSC in 2019. Due to the COVID-19 pandemic, I had to pause my academic
-            journey — but I used that time to explore programming.
+            I&apos;m a Full Stack and AI Engineer with 2.5 years of professional experience in
+            full-stack web development, and the founder of Barakain, an AI-powered SaaS product.
           </p>
 
           <div className="mt-4 space-y-3 text-[14px] leading-7 text-slate-600 dark:text-slate-300">
             <p>
-              I got a computer and started learning JavaScript. I wrote my first line of code,
-              printing <span className="font-semibold text-navy">&quot;Hello, World&quot;</span>, which
-              marked the beginning of my journey into tech.
+              My frontend and backend expertise covers{" "}
+              <span className="font-semibold text-navy">React.js, Next.js, Node.js, and NestJS</span>,
+              spanning SaaS architecture, RESTful API development, and database design and
+              optimization.
             </p>
             <p>
-              Despite family challenges and not being able to continue formal education, I stayed
-              committed and became a self-taught full-stack developer. With my parents&apos; support
-              and strong personal dedication, I kept growing and pushing my boundaries.
+              At Barakain, I own engineering across every layer of a business management and POS
+              platform, including an AI assistant that answers questions about sales, inventory, and
+              accounts. Earlier, at Bseba and Codezye, I worked on e-commerce, POS, LMS, and business
+              management applications.
             </p>
             <p>
-              Today, I&apos;m focused on solving real-world problems through clean code, automation,
-              and purposeful software.
+              Today, I build scalable, maintainable applications and integrate AI and LLMs into
+              real-world business software.
             </p>
           </div>
         </div>
@@ -152,7 +164,7 @@ export function AboutPanel() {
           width={640}
           height={520}
           className="h-full w-full object-cover scale-110 sm:scale-125 lg:scale-145"
-          priority
+          loading="eager"
         />
         </div>
       </div>
@@ -208,20 +220,30 @@ export function AboutPanel() {
                 <path d="M12 4.5 14.2 9l4.8.5-3.6 3.3.9 4.7L12 15.4 7.7 17.5l.9-4.7L5 9.5 9.8 9 12 4.5Z" strokeLinejoin="round" />
               </svg>
             </span>
-            My Philosophy
+            My Journey
           </h3>
 
-          <p className="mt-5 text-[14px] leading-7 text-slate-600 dark:text-slate-300">
-            Dedication beats circumstance. I build with clean code, automation, and purpose — solving
-            real problems for real people, one thoughtful line at a time.
-          </p>
+          <div className="mt-5 space-y-3 text-[14px] leading-7 text-slate-600 dark:text-slate-300">
+            <p>
+              I completed my SSC in 2019. When the COVID-19 pandemic paused my academic journey, I
+              used that time to explore programming. My first line of JavaScript, printing{" "}
+              <span className="font-semibold text-navy">&quot;Hello, World&quot;</span>, marked the
+              beginning of my journey into tech.
+            </p>
+            <p>
+              Despite family challenges and not being able to continue formal education, I stayed
+              committed. With my parents&apos; support, I became a self-taught developer. I believe
+              dedication beats circumstance, and I build purposeful software that solves real
+              problems for real people.
+            </p>
+          </div>
 
           <div className="mt-8">
             <p className={`${signatureFont.className} text-3xl font-semibold text-primary dark:text-blue-300`}>
               Shahadat Jaman
             </p>
             <p className="mt-1 text-[12px] font-semibold tracking-wide text-primary/80 dark:text-blue-300/80">
-              Full Stack Developer
+              Full Stack Engineer | AI Engineer
             </p>
           </div>
         </div>

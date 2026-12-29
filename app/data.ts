@@ -1,19 +1,67 @@
-export const experiences = [
+type Experience = {
+  id: string;
+  company: string;
+  role: string;
+  period: string;
+  location?: string;
+  type: string;
+  summary?: string;
+  logo: { src: string; className: string };
+  responsibilities: readonly string[];
+  technologies: readonly string[];
+};
+
+export const experiences: readonly Experience[] = [
+  {
+    id: "barakain",
+    company: "Barakain – Business Management SaaS",
+    role: "Founder & Full Stack / AI Engineer",
+    period: "2026 – Present",
+    type: "Founder",
+    summary:
+      "AI-powered business management and POS platform that helps businesses manage their daily operations.",
+    logo: {
+      src: "/logos/barakain.jpeg",
+      className: "bg-white p-0.5",
+    },
+    responsibilities: [
+      "Architected and built the full-stack SaaS platform end to end, owning engineering decisions across every layer.",
+      "Engineered scalable Node.js and NestJS backend services, RESTful APIs, and the PostgreSQL data model.",
+      "Created responsive React.js and Next.js frontends, including a custom invoice and document designer.",
+      "Delivered POS, sales, purchase, inventory, accounting, and reporting modules within a single platform.",
+      "Implemented multi-business and multi-store management to support businesses with multiple locations.",
+      "Secured the platform with authentication, role-based access control (RBAC), and audit logging.",
+      "Built an AI-powered business assistant with LLM integration via the OpenAI API, using permission-checked tools to answer questions about sales, inventory, and accounts.",
+      "Managed deployment, server configuration, and ongoing maintenance of the production environment.",
+    ],
+    technologies: [
+      "React.js",
+      "Next.js",
+      "Node.js",
+      "NestJS",
+      "PostgreSQL",
+      "REST API",
+      "RBAC",
+      "OpenAI API",
+      "LLM Integration",
+    ],
+  },
   {
     id: "bseba",
     company: "Bseba",
     role: "Full Stack Developer",
-    period: "02/2026 – 09/2026",
+    period: "February 2026 – September 2026",
     location: "Chuadanga",
     type: "Full-time",
     logo: {
-      label: "B",
-      className: "bg-blue-600 text-white",
+      src: "/logos/bseba.png",
+      className: "bg-white p-1.5",
     },
     responsibilities: [
-      "Developed and maintained full-stack web applications across e-commerce, Point of Sale (POS), and business management platforms.",
-      "Built POS features for sales, inventory, and product management, and contributed to Rafid Seed Post.",
-      "Integrated frontend and backend with RESTful APIs, database operations, authentication, and business logic.",
+      "Developed and maintained features for e-commerce, POS, and business management web applications.",
+      "Built reusable, responsive frontend components and integrated them with backend APIs.",
+      "Worked with databases and backend services to support application features and data operations.",
+      "Improved application functionality and maintainability in collaboration with the development team.",
     ],
     technologies: [
       "React.js",
@@ -30,37 +78,38 @@ export const experiences = [
     id: "codezye",
     company: "Codezye",
     role: "Full Stack Developer",
-    period: "07/2025 – 01/2026",
+    period: "July 2025 – January 2026",
     location: "Mirpur Kazipara, Dhaka",
     type: "Full-time",
     logo: {
-      label: "</>",
-      className: "bg-slate-900 text-white dark:bg-slate-700",
+      src: "/logos/codezyne-mark-logo.webp",
+      className: "bg-[#F7F6FD] p-1",
     },
     responsibilities: [
-      "Built full-stack web apps with the MERN stack, covering frontend, backend, and database layers.",
-      "Developed features for a Learning Management System (LMS) and e-commerce product, shopping, and order workflows.",
-      "Designed database operations and data models using MongoDB.",
-      "Built RESTful APIs and implemented authentication and authorization for secure user access.",
+      "Built modern web interfaces and reusable frontend components with React.js and Next.js.",
+      "Integrated REST APIs and handled application state management and forms.",
+      "Developed LMS and e-commerce features using Node.js, Express.js, and MongoDB.",
+      "Fixed bugs, improved usability, and collaborated with fellow developers to deliver application features.",
     ],
     technologies: [
-      "MongoDB",
-      "Express.js",
       "React.js",
+      "Next.js",
       "Node.js",
-      "JavaScript",
+      "Express.js",
+      "MongoDB",
       "REST API",
+      "JavaScript",
       "Authentication",
     ],
   },
-] as const;
+];
 
 export const navItems = [
   // { id: "home", label: "Home", href: "/" },
   { id: "about", label: "About", href: "/about" },
   { id: "skills", label: "Skills", href: "/skills" },
   { id: "experience", label: "Experience", href: "/experience" },
-  // { id: "projects", label: "Projects", href: "/projects" },
+  { id: "projects", label: "Projects", href: "/projects" },
   // { id: "education", label: "Education", href: "/#education" },
   { id: "contact", label: "Contact", href: "/contact" },
 ] as const;
@@ -68,117 +117,121 @@ export const navItems = [
 export const projectFilters = [
   "All",
   "Web Application",
-  "SaaS",
-  "E-commerce",
-  "Management System",
-  "Other",
+  "Developer Tools",
+  "Browser Extension",
 ] as const;
 
-export const projects = [
+type Project = {
+  id: string;
+  title: string;
+  description: string;
+  badge: string;
+  badgeTone: string;
+  filters: readonly (typeof projectFilters)[number][];
+  tech: readonly { name: string; color: string }[];
+  image: string;
+  imageClassName?: string;
+  liveUrl?: string;
+  liveLabel?: string;
+  githubUrl?: string;
+};
+
+export const projects: readonly Project[] = [
   {
-    id: "bms",
-    title: "Business Management System",
+    id: "barakain",
+    title: "Barakain – Business Management SaaS",
     description:
-      "A full-featured SaaS platform for managing sales, inventory, invoices, and team workflows in one place.",
+      "AI-powered business management and POS platform for managing daily operations.",
     badge: "SaaS",
     badgeTone: "bg-blue-500/90 text-white",
-    filters: ["Web Application", "SaaS", "Management System"],
+    filters: ["Web Application"],
     tech: [
-      { name: "Next.js", color: "bg-slate-900" },
+      { name: "Next.js", color: "bg-slate-900 dark:bg-slate-200" },
       { name: "React", color: "bg-[#61DAFB]" },
+      { name: "NestJS", color: "bg-[#E0234E]" },
       { name: "Node.js", color: "bg-[#339933]" },
       { name: "PostgreSQL", color: "bg-[#336791]" },
+      { name: "OpenAI API", color: "bg-[#10A37F]" },
     ],
-    liveUrl: "#",
-    githubUrl: "#",
-    thumb: "dark-dashboard",
+    image: "/projects/barakain.webp",
+    imageClassName: "object-left",
+    liveUrl: "https://barakain.com",
+    liveLabel: "barakain.com",
   },
   {
-    id: "maya",
-    title: "Maya Fashion E-commerce",
+    id: "bazaarhub",
+    title: "BazaarHub – Multi-Vendor Marketplace",
     description:
-      "A modern online store with product catalogs, carts, checkout, and payment flows built for fashion retail.",
+      "A full-stack eCommerce platform where vendors run their own stores, with inventory, secure checkout, and order management.",
     badge: "E-commerce",
     badgeTone: "bg-rose-500/90 text-white",
-    filters: ["Web Application", "E-commerce"],
-    tech: [
-      { name: "Next.js", color: "bg-slate-900" },
-      { name: "React", color: "bg-[#61DAFB]" },
-      { name: "Tailwind", color: "bg-[#38BDF8]" },
-      { name: "Stripe", color: "bg-[#635BFF]" },
-    ],
-    liveUrl: "#",
-    githubUrl: "#",
-    thumb: "fashion-shop",
-  },
-  {
-    id: "inventory",
-    title: "Inventory Management System",
-    description:
-      "Track stock levels, suppliers, and warehouse movement with searchable tables and real-time status updates.",
-    badge: "Inventory",
-    badgeTone: "bg-emerald-500/90 text-white",
-    filters: ["Web Application", "Management System"],
+    filters: ["Web Application"],
     tech: [
       { name: "React", color: "bg-[#61DAFB]" },
+      { name: "Redux Toolkit", color: "bg-[#764ABC]" },
+      { name: "MUI", color: "bg-[#007FFF]" },
       { name: "Node.js", color: "bg-[#339933]" },
+      { name: "Express.js", color: "bg-slate-500" },
       { name: "MongoDB", color: "bg-[#47A248]" },
+      { name: "JWT", color: "bg-rose-500" },
+      { name: "Cloudinary", color: "bg-[#3448C5]" },
     ],
-    liveUrl: "#",
-    githubUrl: "#",
-    thumb: "inventory-table",
+    image: "/projects/bazaarhub.webp",
+    liveUrl: "https://mern-ecommerce-23.vercel.app/",
+    githubUrl: "https://github.com/shax26/mern-eCommerce",
   },
   {
-    id: "admin",
-    title: "Admin Dashboard Template",
+    id: "zkteco-terminal",
+    title: "zkteco-terminal – ZKTeco TCP SDK",
     description:
-      "A clean admin template with charts, KPI cards, and reusable layout patterns for analytics products.",
-    badge: "Admin Panel",
-    badgeTone: "bg-violet-500/90 text-white",
-    filters: ["Web Application", "Other"],
+      "A Node.js SDK for ZKTeco attendance devices over TCP, with real-time logs, user management, and device control.",
+    badge: "SDK",
+    badgeTone: "bg-emerald-500/90 text-white",
+    filters: ["Developer Tools"],
     tech: [
-      { name: "React", color: "bg-[#61DAFB]" },
-      { name: "Tailwind", color: "bg-[#38BDF8]" },
-      { name: "Chart.js", color: "bg-[#FF6384]" },
+      { name: "Node.js", color: "bg-[#339933]" },
+      { name: "TCP Socket", color: "bg-sky-500" },
+      { name: "ZKTeco Protocol", color: "bg-emerald-500" },
     ],
-    liveUrl: "#",
-    githubUrl: "#",
-    thumb: "admin-charts",
+    image: "/projects/zkteco-terminal.webp",
+    liveUrl: "https://www.npmjs.com/package/zkteco-terminal",
+    liveLabel: "View on npm",
+    githubUrl: "https://github.com/shax26/zkteco-terminal",
   },
   {
-    id: "fitness",
-    title: "Fitness Tracker App",
+    id: "nodetake",
+    title: "nodetake – Terminal Notes CLI",
     description:
-      "A mobile-first fitness companion for logging workouts, tracking progress, and staying consistent daily.",
-    badge: "Mobile App",
+      "A minimal CLI for taking quick notes from the terminal, saved as Markdown files and organized by date and category.",
+    badge: "CLI Tool",
     badgeTone: "bg-orange-500/90 text-white",
-    filters: ["Other"],
+    filters: ["Developer Tools"],
     tech: [
-      { name: "React Native", color: "bg-[#61DAFB]" },
-      { name: "Firebase", color: "bg-[#FFCA28]" },
+      { name: "Node.js", color: "bg-[#339933]" },
+      { name: "Markdown", color: "bg-slate-500" },
     ],
-    liveUrl: "#",
-    githubUrl: "#",
-    thumb: "fitness-mobile",
+    image: "/projects/nodetake.webp",
+    liveUrl: "https://www.npmjs.com/package/nodetake",
+    liveLabel: "View on npm",
+    githubUrl: "https://github.com/shax26/notecli",
   },
   {
-    id: "blog",
-    title: "Tech Blog",
+    id: "chatgpt-rm",
+    title: "ChatGPT Response Manager",
     description:
-      "A fast content site for technical writing with MDX posts, clean typography, and category browsing.",
-    badge: "Blog",
-    badgeTone: "bg-sky-500/90 text-white",
-    filters: ["Web Application", "Other"],
+      "A Chrome extension that collapses long ChatGPT responses, shows quick previews, and saves important answers for later.",
+    badge: "Extension",
+    badgeTone: "bg-violet-500/90 text-white",
+    filters: ["Browser Extension"],
     tech: [
-      { name: "Next.js", color: "bg-slate-900" },
-      { name: "MDX", color: "bg-[#FCBC0A]" },
-      { name: "Tailwind", color: "bg-[#38BDF8]" },
+      { name: "JavaScript", color: "bg-[#F7DF1E]" },
+      { name: "HTML", color: "bg-[#E34F26]" },
+      { name: "CSS", color: "bg-[#1572B6]" },
     ],
-    liveUrl: "#",
-    githubUrl: "#",
-    thumb: "tech-blog",
+    image: "/projects/chatgpt-rm.webp",
+    githubUrl: "https://github.com/shax26/chatgpt-rm",
   },
-] as const;
+];
 
 export const skillCategories = [
   {
@@ -207,6 +260,21 @@ export const skillCategories = [
       { name: "Python", color: "bg-[#3776AB]" },
       { name: "JWT", color: "bg-rose-500" },
       { name: "PostgreSQL", color: "bg-[#336791]" },
+    ],
+  },
+  {
+    id: "ai",
+    title: "AI Engineering",
+    tone: "bg-teal-50 sm:col-span-2 dark:bg-teal-500/10",
+    titleColor: "text-teal-700 dark:text-teal-300",
+    skills: [
+      { name: "Large Language Model (LLM) Integration", color: "bg-violet-500" },
+      { name: "OpenAI API Integration", color: "bg-[#10A37F]" },
+      { name: "AI-Powered Applications", color: "bg-sky-500" },
+      { name: "Prompt Engineering", color: "bg-amber-500" },
+      { name: "AI Business Assistant Development", color: "bg-indigo-500" },
+      { name: "AI Agent Development", color: "bg-rose-500" },
+      { name: "AI-Based Data Analysis", color: "bg-cyan-500" },
     ],
   },
   {

@@ -150,7 +150,7 @@ export function ProfileSidebar() {
           ))}
         </div>
 
-        <nav aria-label="Primary" className="mt-6 space-y-1">
+        <nav aria-label="Primary" className="mt-6 space-y-1 lg:mt-3 lg:space-y-0.5">
           {navItems.map((item) => {
             const active =
               pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -159,7 +159,7 @@ export function ProfileSidebar() {
               <Link
                 key={item.id}
                 href={item.href}
-                className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition-all duration-200 ${
+                className={`group relative flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-[13px] lg:py-2 font-semibold transition-all duration-200 ${
                   active
                     ? "bg-blue-50 text-primary dark:bg-blue-500/15 dark:text-blue-300"
                     : "text-slate-500 hover:bg-slate-50 hover:text-slate-700 dark:text-slate-400 dark:hover:bg-slate-800/70 dark:hover:text-slate-200"
@@ -177,7 +177,7 @@ export function ProfileSidebar() {
           })}
         </nav>
 
-        <div className="mt-auto space-y-3 pt-6">
+        <div className="mt-auto space-y-3 pt-6 lg:pt-3">
           <div
             role="group"
             aria-label="Color theme"

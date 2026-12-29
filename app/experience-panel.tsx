@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { experiences } from "./data";
 
 function CalendarIcon() {
@@ -59,9 +60,15 @@ export function ExperiencePanel() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div className="flex min-w-0 items-start gap-3.5">
                     <div
-                      className={`flex size-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold ${job.logo.className}`}
+                      className={`size-11 shrink-0 overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700 ${job.logo.className}`}
                     >
-                      {job.logo.label}
+                      <Image
+                        src={job.logo.src}
+                        alt={`${job.company} logo`}
+                        width={44}
+                        height={44}
+                        className="size-full object-contain"
+                      />
                     </div>
                     <div className="min-w-0">
                       <h3 className="text-base font-bold text-navy sm:text-lg">{job.company}</h3>
@@ -71,10 +78,12 @@ export function ExperiencePanel() {
                           <CalendarIcon />
                           {job.period}
                         </span>
-                        <span className="inline-flex items-center gap-1.5">
-                          <LocationIcon />
-                          {job.location}
-                        </span>
+                        {job.location && (
+                          <span className="inline-flex items-center gap-1.5">
+                            <LocationIcon />
+                            {job.location}
+                          </span>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -83,6 +92,12 @@ export function ExperiencePanel() {
                     {job.type}
                   </span>
                 </div>
+
+                {job.summary && (
+                  <p className="mt-5 rounded-xl bg-blue-50/70 px-4 py-3 text-[13px] font-medium leading-relaxed text-slate-700 dark:bg-blue-500/10 dark:text-slate-200">
+                    {job.summary}
+                  </p>
+                )}
 
                 <div className="mt-5">
                   <h4 className="text-[13px] font-bold text-navy">Key Responsibilities</h4>

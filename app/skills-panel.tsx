@@ -25,7 +25,7 @@ export function SkillsPanel() {
               Technologies & Tools I Work With
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-              A practical toolkit for building modern, scalable, and user-focused web applications
+              A practical toolkit for building modern, scalable, AI-powered web applications
               from frontend to deployment.
             </p>
           </div>
@@ -70,7 +70,7 @@ export function SkillsPanel() {
                     key={skill.name}
                     className="inline-flex items-center gap-2 rounded-xl bg-white/90 px-2.5 py-1.5 text-[12px] font-semibold text-slate-700 shadow-sm dark:bg-slate-900/70 dark:text-slate-200"
                   >
-                    <span className={`size-2.5 rounded-full ${skill.color}`} />
+                    <span className={`size-2.5 shrink-0 rounded-full ${skill.color}`} />
                     {skill.name}
                   </span>
                 ))}

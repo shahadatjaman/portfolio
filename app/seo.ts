@@ -155,30 +155,30 @@ export const pageSeo = {
   experience: {
     title: "Experience",
     description:
-      "Professional experience of Shahadat Jaman as a Full Stack Developer at Bseba and Codezye — e-commerce, POS, LMS, and MERN stack projects including DokanPat.",
+      "Professional experience of Shahadat Jaman — Founder and Full Stack / AI Engineer at Barakain, and Full Stack Developer at Bseba and Codezye.",
     path: "/experience",
-    keywords: ["Work Experience", "Career", "Codezye", "Bseba"],
+    keywords: ["Work Experience", "Career", "Barakain", "Bseba", "Codezye", "AI Engineer"],
   },
   about: {
     title: "About",
     description:
-      "Learn about Shahadat Jaman, a self-taught Full Stack Developer from Bangladesh focused on clean code, automation, and purposeful software.",
+      "Learn about Shahadat Jaman, a Full Stack and AI Engineer from Bangladesh and founder of Barakain, building SaaS products with Next.js, NestJS, and LLMs.",
     path: "/about",
-    keywords: ["About", "Biography", "Self-taught Developer"],
+    keywords: ["About", "Biography", "Self-taught Developer", "Full Stack Engineer", "AI Engineer"],
   },
   skills: {
     title: "Skills",
     description:
-      "Technical skills of Shahadat Jaman — React, Next.js, Node.js, TypeScript, databases, and tools used to build modern web applications.",
+      "Technical skills of Shahadat Jaman — React, Next.js, Node.js, AI engineering, LLM and OpenAI API integration, databases, and tools.",
     path: "/skills",
-    keywords: ["Skills", "Tech Stack", "React", "Next.js", "Node.js"],
+    keywords: ["Skills", "Tech Stack", "React", "Next.js", "Node.js", "AI Engineering", "LLM Integration", "OpenAI API"],
   },
   projects: {
     title: "Projects",
     description:
-      "Selected projects by Shahadat Jaman — SaaS platforms, web apps, and management systems built with modern full-stack technologies.",
+      "Selected projects by Shahadat Jaman — Barakain SaaS, BazaarHub eCommerce, the zkteco-terminal SDK, the nodetake CLI, and a ChatGPT extension.",
     path: "/projects",
-    keywords: ["Projects", "Portfolio", "SaaS", "Web Applications"],
+    keywords: ["Projects", "Portfolio", "Barakain", "BazaarHub", "zkteco-terminal", "nodetake", "SaaS", "Web Applications"],
   },
   contact: {
     title: "Contact",

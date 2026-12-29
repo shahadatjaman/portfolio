@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Caveat } from "next/font/google";
 import { projectFilters, projects } from "./data";
 
@@ -9,120 +10,7 @@ const annotationFont = Caveat({
   weight: ["500", "600", "700"],
 });
 
-type Project = (typeof projects)[number];
 type Filter = (typeof projectFilters)[number];
-
-function ProjectThumb({ variant }: { variant: Project["thumb"] }) {
-  if (variant === "dark-dashboard") {
-    return (
-      <div className="flex h-full gap-2 bg-slate-900 p-3">
-        <div className="w-10 shrink-0 rounded-lg bg-slate-800" />
-        <div className="flex min-w-0 flex-1 flex-col gap-2">
-          <div className="h-6 rounded-md bg-slate-800" />
-          <div className="grid flex-1 grid-cols-3 gap-2">
-            <div className="rounded-md bg-blue-500/40" />
-            <div className="rounded-md bg-emerald-500/30" />
-            <div className="rounded-md bg-violet-500/30" />
-          </div>
-          <div className="h-12 rounded-md bg-slate-800/80" />
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "fashion-shop") {
-    return (
-      <div className="flex h-full flex-col gap-2 bg-rose-50 p-3 dark:bg-rose-950/40">
-        <div className="flex items-center justify-between">
-          <div className="h-3 w-16 rounded-full bg-rose-200 dark:bg-rose-800" />
-          <div className="h-3 w-10 rounded-full bg-rose-300 dark:bg-rose-700" />
-        </div>
-        <div className="grid flex-1 grid-cols-2 gap-2">
-          <div className="rounded-xl bg-linear-to-br from-rose-200 to-rose-100 dark:from-rose-800 dark:to-rose-900" />
-          <div className="rounded-xl bg-linear-to-br from-amber-100 to-rose-50 dark:from-amber-900/40 dark:to-rose-950" />
-          <div className="rounded-xl bg-linear-to-br from-slate-100 to-rose-100 dark:from-slate-800 dark:to-rose-900" />
-          <div className="rounded-xl bg-linear-to-br from-rose-100 to-orange-50 dark:from-rose-900 dark:to-orange-950" />
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "inventory-table") {
-    return (
-      <div className="flex h-full flex-col gap-2 bg-slate-950 p-3">
-        <div className="flex gap-2">
-          <div className="h-5 flex-1 rounded bg-slate-800" />
-          <div className="h-5 w-14 rounded bg-emerald-500/40" />
-        </div>
-        {[0.9, 0.75, 0.85, 0.65, 0.8].map((w, i) => (
-          <div key={i} className="flex items-center gap-2">
-            <div className="size-2 rounded-full bg-emerald-400/70" />
-            <div className="h-3 rounded bg-slate-800" style={{ width: `${w * 100}%` }} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  if (variant === "admin-charts") {
-    return (
-      <div className="flex h-full flex-col gap-2 bg-slate-50 p-3 dark:bg-slate-900">
-        <div className="grid grid-cols-3 gap-2">
-          <div className="h-10 rounded-lg bg-blue-100 dark:bg-blue-500/20" />
-          <div className="h-10 rounded-lg bg-emerald-100 dark:bg-emerald-500/20" />
-          <div className="h-10 rounded-lg bg-violet-100 dark:bg-violet-500/20" />
-        </div>
-        <div className="flex flex-1 items-end gap-1.5 rounded-xl bg-white p-2 dark:bg-slate-800">
-          {[40, 65, 45, 80, 55, 70, 50].map((h, i) => (
-            <div
-              key={i}
-              className="flex-1 rounded-t bg-linear-to-t from-blue-500 to-sky-300"
-              style={{ height: `${h}%` }}
-            />
-          ))}
-        </div>
-      </div>
-    );
-  }
-
-  if (variant === "fitness-mobile") {
-    return (
-      <div className="flex h-full items-center justify-center gap-3 bg-linear-to-br from-orange-100 to-amber-50 p-3 dark:from-orange-950/50 dark:to-amber-950/30">
-        <div className="flex h-[90%] w-[38%] flex-col gap-1.5 rounded-2xl border-2 border-slate-800 bg-white p-2 shadow-lg dark:border-slate-600 dark:bg-slate-900">
-          <div className="mx-auto h-1 w-8 rounded-full bg-slate-300 dark:bg-slate-600" />
-          <div className="mt-1 h-8 rounded-lg bg-orange-400/80" />
-          <div className="h-3 rounded bg-slate-100 dark:bg-slate-800" />
-          <div className="h-3 w-2/3 rounded bg-slate-100 dark:bg-slate-800" />
-          <div className="mt-auto grid grid-cols-2 gap-1">
-            <div className="h-6 rounded bg-orange-100 dark:bg-orange-500/20" />
-            <div className="h-6 rounded bg-amber-100 dark:bg-amber-500/20" />
-          </div>
-        </div>
-        <div className="flex h-[78%] w-[32%] flex-col gap-1.5 rounded-2xl border-2 border-slate-700 bg-slate-900 p-2 shadow-lg">
-          <div className="mx-auto h-1 w-6 rounded-full bg-slate-600" />
-          <div className="mt-1 h-6 rounded-lg bg-orange-500/70" />
-          <div className="h-2.5 rounded bg-slate-700" />
-          <div className="h-2.5 w-3/4 rounded bg-slate-700" />
-        </div>
-      </div>
-    );
-  }
-
-  return (
-    <div className="flex h-full flex-col gap-2 bg-sky-50 p-3 dark:bg-sky-950/40">
-      <div className="h-4 w-24 rounded-full bg-sky-200 dark:bg-sky-800" />
-      <div className="space-y-1.5">
-        <div className="h-3 w-full rounded bg-white dark:bg-slate-800" />
-        <div className="h-3 w-5/6 rounded bg-white dark:bg-slate-800" />
-        <div className="h-3 w-4/6 rounded bg-white dark:bg-slate-800" />
-      </div>
-      <div className="mt-auto grid grid-cols-2 gap-2">
-        <div className="h-14 rounded-lg bg-white dark:bg-slate-800" />
-        <div className="h-14 rounded-lg bg-white dark:bg-slate-800" />
-      </div>
-    </div>
-  );
-}
 
 function ExternalIcon() {
   return (
@@ -170,8 +58,8 @@ export function ProjectsPanel() {
               Projects
             </h2>
             <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
-              Selected products and builds I&apos;ve shipped — from SaaS dashboards to stores, tools, and
-              mobile experiences.
+              Selected products and builds I&apos;ve shipped — from SaaS and e-commerce platforms to
+              developer tools and browser extensions.
             </p>
           </div>
         </div>
@@ -235,7 +123,13 @@ export function ProjectsPanel() {
             className="group flex flex-col overflow-hidden rounded-2xl border border-slate-100 bg-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-100 hover:shadow-[0_14px_32px_rgba(37,99,235,0.1)] dark:border-slate-700/80 dark:bg-slate-900/40 dark:hover:border-blue-500/30"
           >
             <div className="relative h-36 overflow-hidden sm:h-40">
-              <ProjectThumb variant={project.thumb} />
+              <Image
+                src={project.image}
+                alt={`${project.title} preview`}
+                fill
+                sizes="(min-width: 1280px) 360px, (min-width: 640px) 50vw, 100vw"
+                className={`object-cover ${project.imageClassName ?? ""}`}
+              />
               <span
                 className={`absolute top-3 right-3 rounded-full px-2.5 py-1 text-[10px] font-bold tracking-wide shadow-sm backdrop-blur-sm ${project.badgeTone}`}
               >
@@ -245,11 +139,11 @@ export function ProjectsPanel() {
 
             <div className="flex flex-1 flex-col p-4 sm:p-5">
               <h3 className="text-[15px] font-bold text-navy sm:text-base">{project.title}</h3>
-              <p className="mt-2 line-clamp-3 text-[12px] leading-relaxed text-muted sm:text-[13px]">
+              <p className="mt-2 text-[12px] leading-relaxed text-muted sm:text-[13px]">
                 {project.description}
               </p>
 
-              <div className="mt-4 flex flex-wrap gap-1.5">
+              <div className="mt-4 mb-4 flex flex-wrap gap-1.5">
                 {project.tech.map((tech) => (
                   <span
                     key={tech.name}
@@ -261,22 +155,32 @@ export function ProjectsPanel() {
                 ))}
               </div>
 
-              <div className="mt-auto flex items-center gap-4 border-t border-slate-100 pt-4 dark:border-slate-700/80">
-                <a
-                  href={project.liveUrl}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-primary transition hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-200"
-                >
-                  <ExternalIcon />
-                  View Live
-                </a>
-                <a
-                  href={project.githubUrl}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
-                >
-                  <GitHubIcon />
-                  GitHub
-                </a>
-              </div>
+              {(project.liveUrl || project.githubUrl) && (
+                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 pt-4 dark:border-slate-700/80">
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-primary transition hover:text-blue-700 dark:text-blue-300 dark:hover:text-blue-200"
+                    >
+                      <ExternalIcon />
+                      {project.liveLabel ?? "View Live"}
+                    </a>
+                  )}
+                  {project.githubUrl && (
+                    <a
+                      href={project.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-[12px] font-semibold text-slate-500 transition hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200"
+                    >
+                      <GitHubIcon />
+                      GitHub
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </article>
         ))}
